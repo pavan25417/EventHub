@@ -1,0 +1,9 @@
+# Uploaded files are only ever served as images.
+# Never execute scripts from this folder, even if one slips through.
+php_flag engine off
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .phar
+RemoveType .php .phtml .php3 .php4 .php5 .php7 .phar
+<FilesMatch "\.(?i:php\d?|phtml|phar)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes
