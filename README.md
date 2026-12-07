@@ -2,6 +2,8 @@
 
 A web platform for college club events. Club heads publish and manage events; students sign up, browse events and register for them.
 
+**Live:** https://eventhub-v1ra.onrender.com (free Render instance, so the first visit after a quiet spell takes about a minute to wake up)
+
 ![EventHub home page](docs/home.jpg)
 
 ## Features
