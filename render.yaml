@@ -1,0 +1,24 @@
+# Render Blueprint: New > Blueprint > pick this repo.
+# The database is a free MySQL-compatible TiDB Cloud Starter cluster.
+# Render asks for the four connection values marked sync: false.
+services:
+  - type: web
+    name: eventhub
+    runtime: docker
+    plan: free
+    region: singapore
+    envVars:
+      - key: MYSQLHOST
+        sync: false
+      - key: MYSQLPORT
+        value: "4000"
+      - key: MYSQLUSER
+        sync: false
+      - key: MYSQLPASSWORD
+        sync: false
+      - key: MYSQLDATABASE
+        value: eventhub
+      - key: MYSQL_SSL
+        value: "true"
+      - key: CLUB_HEAD_INVITE_CODE
+        generateValue: true

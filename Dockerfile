@@ -10,11 +10,16 @@ RUN sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/Allo
 # Don't advertise the PHP version in response headers
 RUN printf "expose_php = Off\n" > /usr/local/etc/php/conf.d/security.ini
 
+# Start-up script and schema live outside the web root
+COPY db/schema.sql docker/init-db.php docker/start.sh /opt/eventhub/
+
 WORKDIR /var/www/html
 COPY . /var/www/html/
+RUN rm -rf /var/www/html/db /var/www/html/docker /var/www/html/render.yaml
 
 RUN chown -R www-data:www-data /var/www/html \
     && find /var/www/html -type d -exec chmod 755 {} \; \
     && find /var/www/html -type f -exec chmod 644 {} \;
 
 EXPOSE 80
+CMD ["sh", "/opt/eventhub/start.sh"]

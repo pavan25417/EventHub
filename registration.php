@@ -15,6 +15,10 @@ $options = [
     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // Enable exceptions for errors
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, // Fetch data as associative arrays
 ];
+// Encrypted connection for cloud MySQL hosts (same setting as database.php)
+if (in_array(strtolower(getenv("MYSQL_SSL") ?: ""), ["1", "true", "yes"], true)) {
+    $options[PDO::MYSQL_ATTR_SSL_CA] = "/etc/ssl/certs/ca-certificates.crt";
+}
 
 // Registration logic
 $registration_success = false;

@@ -21,7 +21,7 @@ A web platform for college club events. Club heads publish and manage events; st
 
 ## Tech stack
 
-PHP 8.1 · MySQL 8 · HTML/CSS/JavaScript · Bootstrap · SweetAlert2 · Docker (Apache) · deployable to Railway / Render
+PHP 8.1 · MySQL 8 · HTML/CSS/JavaScript · Bootstrap · SweetAlert2 · Docker (Apache) · hosted on Render with a TiDB Cloud (MySQL-compatible) database
 
 ## Run locally
 
@@ -32,9 +32,18 @@ cp .env.example .env      # then edit the passwords and invite code
 docker compose up --build
 ```
 
-Open http://localhost:8080. The database schema in `db/schema.sql` is loaded automatically on first start.
+Open http://localhost:8080. On every start, the container runs `docker/init-db.php`, which creates any missing tables from `db/schema.sql`. It's safe to repeat.
 
-To deploy on Railway or Render, build the `Dockerfile` and set the variables from `.env.example` in the service's environment settings.
+## Deploy (free)
+
+The repo includes a Render Blueprint (`render.yaml`):
+
+1. Create a free **TiDB Cloud Starter** cluster (MySQL-compatible) and copy its host, user and password.
+2. On Render, go to **New → Blueprint**, pick this repo, and paste those three values. The port (4000), database name, TLS setting and a random club-head invite code are filled in for you.
+
+Cloud MySQL hosts require encrypted connections. `MYSQL_SSL=true` turns on TLS, with the server certificate checked against the system's trusted certificate authorities.
+
+Note: on Render's free plan the disk is reset on every deploy and restart, so uploaded profile photos don't last. Permanent photos would need object storage such as S3 or Cloudinary.
 
 ## Project structure
 
@@ -43,8 +52,9 @@ index.php, login.php, registration.php     public pages and student auth
 index2.php, events.php, registered_events.php, profile.php   student area
 login2.php, signup.php, index4.php, events2.php, view_contacts.php   club-head area
 insert_event.php, process_delete_event.php, register_event.php, upload_photo.php, submit_contact.php   form handlers
-database.php       shared DB connection (reads environment variables)
+database.php       shared DB connection (reads environment variables, optional TLS)
 db/schema.sql      database schema
+docker/            container start-up: creates tables, then starts Apache on $PORT
 uploads/           user profile photos (scripts blocked by .htaccess)
 ```
 
