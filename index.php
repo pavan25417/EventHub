@@ -30,7 +30,7 @@ page_start("Club events at college");
       <a class="btn quiet" href="login.php">Log in</a>
     </div>
   </div>
-  <img src="VIT-ALL-EVENTS.jpg" alt="Posters for club events pinned up on campus">
+  <img class="hero-art" src="assets/noticeboard.svg" alt="A campus notice board with club event posters pinned to it" width="560" height="440">
 </section>
 
 <section class="section">
