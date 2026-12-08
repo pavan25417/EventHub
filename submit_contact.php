@@ -12,7 +12,7 @@ $message = trim($_POST['message'] ?? '');
 $userEmail = $_SESSION['user'] ?? '';
 
 if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    echo "<script>alert('Please fill in your name, a valid email and a message.'); history.back();</script>";
+    header("Location: index2.php?sent=0");
     exit;
 }
 
@@ -24,10 +24,10 @@ $stmt = $conn->prepare("INSERT INTO contact_messages (user_email, name, email, m
 $stmt->bind_param("ssss", $userEmail, $name, $email, $message);
 
 if ($stmt->execute()) {
-    echo "<script>alert('Message sent successfully.'); window.location.href = 'index2.php';</script>";
+    header("Location: index2.php?sent=1");
 } else {
     error_log("Contact message failed: " . $stmt->error);
-    echo "<script>alert('Could not send your message. Please try again.'); history.back();</script>";
+    header("Location: index2.php?sent=0");
 }
 
 $stmt->close();

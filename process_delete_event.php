@@ -1,11 +1,9 @@
 <?php
 session_start();
 
-function back(string $message): void
+function back(string $status): void
 {
-    // json_encode makes the message safe to place inside a <script> block.
-    $msg = json_encode($message, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
-    echo "<script>alert($msg); window.location.href = 'index4.php';</script>";
+    header("Location: index4.php?status=" . urlencode($status));
     exit;
 }
 
@@ -16,12 +14,12 @@ if (!isset($_SESSION['username'])) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || ($_POST['submit'] ?? '') !== 'Delete Event') {
-    back('Invalid request.');
+    back('error');
 }
 
 $eventId = filter_var($_POST['event_id'] ?? '', FILTER_VALIDATE_INT);
 if ($eventId === false) {
-    back('Error: Event ID not provided.');
+    back('error');
 }
 
 require_once __DIR__ . "/database.php";
@@ -35,4 +33,4 @@ $deleted = $stmt->affected_rows > 0;
 $stmt->close();
 $conn->close();
 
-back($deleted ? 'Event deleted successfully.' : 'Error: Event not found.');
+back($deleted ? 'deleted' : 'not_found');

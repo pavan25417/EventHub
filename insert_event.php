@@ -31,9 +31,7 @@ if ($eventTime !== '' && !preg_match('/^\d{2}:\d{2}(:\d{2})?$/', $eventTime)) {
 }
 
 if ($errors) {
-    foreach ($errors as $error) {
-        echo "<p>Error: " . htmlspecialchars($error) . "</p>";
-    }
+    header("Location: index4.php?status=invalid");
     exit;
 }
 
@@ -46,10 +44,10 @@ $stmt = $conn->prepare(
 $stmt->bind_param("ssssss", $eventName, $eventDescription, $venue, $eventDate, $eventTime, $clubName);
 
 if ($stmt->execute()) {
-    echo "<script>alert('Event added successfully!'); window.location.href = 'index4.php';</script>";
+    header("Location: index4.php?status=added");
 } else {
     error_log("Insert event failed: " . $stmt->error);
-    echo "<p>Could not save the event. Please try again.</p>";
+    header("Location: index4.php?status=error");
 }
 
 $stmt->close();

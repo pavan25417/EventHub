@@ -10,7 +10,8 @@ A web platform for college club events. Club heads publish and manage events; st
 
 **Students**
 - Sign up and log in (passwords hashed with bcrypt)
-- Browse all events and register with one click (duplicate registrations are blocked)
+- Browse upcoming events, search them and register with one click (duplicate registrations are blocked)
+- See which clubs are posting and how many events each has coming up
 - See the events they've registered for
 - Profile page with photo upload
 - Contact form
@@ -19,11 +20,11 @@ A web platform for college club events. Club heads publish and manage events; st
 - Invite-only sign-up
 - Create events (name, description, venue, date, time)
 - Delete their own club's events
-- View their events, registrations and contact messages
+- See their events with sign-up counts, who registered for their own club's events, and contact messages
 
 ## Tech stack
 
-PHP 8.1 · MySQL 8 · HTML/CSS/JavaScript · Bootstrap · SweetAlert2 · Docker (Apache) · hosted on Render with a TiDB Cloud (MySQL-compatible) database
+PHP 8.1, MySQL 8, plain HTML and CSS (one shared layout in `inc/layout.php` and one stylesheet in `assets/site.css`), Docker (Apache). Hosted on Render with a TiDB Cloud (MySQL-compatible) database.
 
 ## Run locally
 
